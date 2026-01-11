@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cinematic Scene Intent Engine - Dark Film Suite Design System */
+
+@layer base {
+  :root {
+    /* Dark cinema theme */
+    --background: 220 20% 6%;
+    --foreground: 45 15% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 45 15% 92%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 45 15% 92%;
+
+    /* Amber/Gold accent - film reel warmth */
+    --primary: 38 92% 55%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 45 15% 92%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 38 80% 50%;
+    --accent-foreground: 220 20% 6%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 45 15% 92%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 38 92% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom cinema tokens */
+    --cinema-gold: 38 92% 55%;
+    --cinema-amber: 32 95% 48%;
+    --cinema-warm: 28 85% 65%;
+    --cinema-dark: 220 25% 4%;
+    --cinema-surface: 220 18% 12%;
+    --cinema-glow: 38 100% 60%;
+
+    --sidebar-background: 220 18% 8%;
+    --sidebar-foreground: 45 15% 92%;
+    --sidebar-primary: 38 92% 55%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 45 15% 92%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 38 92% 55%;
+  }
+
+  .dark {
+    --background: 220 20% 6%;
+    --foreground: 45 15% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 45 15% 92%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 45 15% 92%;
+
+    --primary: 38 92% 55%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 45 15% 92%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 38 80% 50%;
+    --accent-foreground: 220 20% 6%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 45 15% 92%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 38 92% 55%;
+
+    --sidebar-background: 220 18% 8%;
+    --sidebar-foreground: 45 15% 92%;
+    --sidebar-primary: 38 92% 55%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 45 15% 92%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 38 92% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-[hsl(var(--cinema-gold))] via-[hsl(var(--cinema-warm))] to-[hsl(var(--cinema-amber))] bg-clip-text text-transparent;
+  }
+
+  .bg-cinema-surface {
+    @apply bg-[hsl(var(--cinema-surface))];
+  }
+
+  .bg-cinema-dark {
+    @apply bg-[hsl(var(--cinema-dark))];
+  }
+
+  .border-cinema {
+    @apply border-[hsl(var(--cinema-gold)/0.3)];
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 40px -10px hsl(var(--cinema-gold) / 0.4);
+  }
+
+  .glow-gold-soft {
+    box-shadow: 0 0 60px -15px hsl(var(--cinema-gold) / 0.25);
+  }
+
+  /* Film grain texture overlay */
+  .film-grain {
+    position: relative;
+  }
+
+  .film-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  /* Animated film strip border */
+  @keyframes film-strip-move {
+    0% { background-position: 0 0; }
+    100% { background-position: 40px 0; }
+  }
+
+  .film-strip-border {
+    background-image: repeating-linear-gradient(
+      90deg,
+      hsl(var(--cinema-gold) / 0.3) 0px,
+      hsl(var(--cinema-gold) / 0.3) 8px,
+      transparent 8px,
+      transparent 20px
+    );
+    animation: film-strip-move 2s linear infinite;
+  }
+}
